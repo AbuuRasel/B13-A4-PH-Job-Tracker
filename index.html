@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Job Application Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+    />
+  </head>
+
+  <body class="bg-gray-50 p-6 max-w-6xl mx-auto">
+    <!-- ================= TITLE ================= -->
+
+    <h1 class="text-3xl font-bold text-blue-900 mb-6">
+      Job Application Tracker
+    </h1>
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <!-- Total -->
+      <div
+        id="dashAll"
+        class="dash cursor-pointer bg-white p-5 rounded-xl border shadow-sm hover:shadow-md"
+      >
+        <p class="text-sm text-gray-500">Total</p>
+        <h2 id="allCount" class="text-2xl font-bold">0</h2>
+      </div>
+
+      <!-- Interview -->
+      <div
+        id="dashInterview"
+        class="dash cursor-pointer bg-white p-5 rounded-xl border shadow-sm hover:shadow-md"
+      >
+        <p class="text-sm text-gray-500">Interview</p>
+        <h2 id="interviewCount" class="text-2xl font-bold text-emerald-600">
+          0
+        </h2>
+      </div>
+
+      <!-- Rejected -->
+      <div
+        id="dashRejected"
+        class="dash cursor-pointer bg-white p-5 rounded-xl border shadow-sm hover:shadow-md"
+      >
+        <p class="text-sm text-gray-500">Rejected</p>
+        <h2 id="rejectedCount" class="text-2xl font-bold text-red-600">0</h2>
+      </div>
+    </div>
+
+    <!-- ================= JOBS HEADER ================= -->
+
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="font-semibold text-blue-900 text-lg">Available Jobs</h2>
+
+      <p id="totalText" class="text-sm text-gray-500">0 jobs</p>
+    </div>
+
+    <!-- ================= TABS ================= -->
+
+    <div class="flex gap-2 mb-5">
+      <button
+        class="tab-btn bg-blue-600 text-white px-3 py-1 rounded"
+        data-tab="all"
+      >
+        All
+      </button>
+
+      <button
+        class="tab-btn bg-white px-3 py-1 rounded border"
+        data-tab="interview"
+      >
+        Interview
+      </button>
+
+      <button
+        class="tab-btn bg-white px-3 py-1 rounded border"
+        data-tab="rejected"
+      >
+        Rejected
+      </button>
+    </div>
+
+    <!-- ================= EMPTY STATE ================= -->
+
+    <div
+      id="emptyMessage"
+      class="hidden bg-white border rounded-lg p-12 text-center mt-5"
+    >
+      <div class="flex justify-center mb-4">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-16 h-16 text-blue-400"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            d="M9 12h6m-6 4h6m2 5H7
+       a2 2 0 01-2-2V5
+       a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z"
+          />
+        </svg>
+      </div>
+
+      <h3 id="emptyTitle" class="text-lg font-semibold text-gray-700">
+        No jobs available
+      </h3>
+
+      <p class="text-sm text-gray-500 mt-1">
+        Check back soon for new job opportunities
+      </p>
+    </div>
+
+    <!-- ================= JOB LIST ================= -->
+
+    <div id="jobContainer"></div>
+
+    <script src="./jobs.js"></script>
+  </body>
+</html>
